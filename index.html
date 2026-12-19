@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения</title>
+<style>
+  :root {
+    --green: #00ff88;
+    --accent: #00ffcc;
+    --muted: #6fbf8c;
+    --bg-dark: #02140a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #d8ffe6;
+    background: linear-gradient(135deg, #000000, #003500, #000000, #003500, #000000);
+    background-size: 400% 400%;
+    animation: bgMove 18s ease infinite;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .3s ease;
+  }
+
+  body.locked { overflow: hidden; }
+
+  @keyframes bgMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  body.page-theme-tease {
+    --green: #ffcc00;
+    --accent: #ff9500;
+    --muted: #c7a44b;
+    background: linear-gradient(135deg, #000000, #2b1d00, #000000, #2b1d00, #000000);
+    background-size: 400% 400%;
+  }
+
+  body.page-theme-secret {
+    --green: #00ffcc;
+    --accent: #00ffff;
+    --muted: #6fc8b8;
+    background: linear-gradient(135deg, #000000, #002620, #000000, #002620, #000000);
+    background-size: 400% 400%;
+    font-family: 'Courier New', ui-monospace, monospace;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: .04em;
+    color: #001a0d;
+    padding: 16px 34px;
+    min-height: 48px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--green), var(--accent));
+    box-shadow: 0 0 20px rgba(0,255,136,.45), inset 0 1px rgba(255,255,255,.4);
+    transition: transform .15s ease, box-shadow .25s ease, background .25s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .btn:active {
+    transform: scale(.97);
+    box-shadow: 0 0 15px rgba(0,255,136,.6);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid rgba(0,255,136,.55);
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(0,255,136,.8), inset 0 1px rgba(255,255,255,.5);
+    }
+    .btn-ghost:hover {
+      background: rgba(0,255,136,.1);
+      box-shadow: 0 0 30px rgba(0,255,136,.4);
+    }
+  }
+
+  .btn-secret {
+    background: transparent;
+    color: var(--green);
+    border: 1px dashed rgba(0,255,136,.3);
+    box-shadow: none;
+    opacity: .12;
+    animation: secretPulse 2.6s ease-in-out infinite;
+  }
+
+  @media (hover: hover) {
+    .btn-secret:hover {
+      opacity: .85;
+      border-color: rgba(0,255,136,.75);
+      box-shadow: 0 0 24px rgba(0,255,136,.5);
+      animation: none;
+    }
+  }
+
+  @keyframes secretPulse {
+    0%, 100% { opacity: .08; }
+    50%      { opacity: .22; }
+  }
+
+  .menu-screen {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 5000;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg-dark);
+    transition: opacity .4s ease, visibility .4s;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .menu-inner { max-width: 420px; width: 100%; }
+
+  .menu-eyebrow {
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .menu-title {
+    font-size: clamp(2rem, 8vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, #ffffff, var(--green), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .menu-btns { display: flex; flex-direction: column; gap: 14px; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 20, 10, 0.95);
+    padding: 20px;
+    z-index: 6000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .modal.show { opacity: 1; visibility: visible; }
+
+  .modal-card {
+    max-width: 440px;
+    width: 100%;
+    padding: 32px 24px 28px;
+    margin: auto;
+    text-align: center;
+    border-radius: 22px;
+    border: 1px solid rgba(0,255,136,.35);
+    background: #041a0d;
+    box-shadow: 0 0 60px rgba(0,255,136,.2);
+    transform: scale(.88);
+    transition: transform .28s cubic-bezier(.2,.7,.3,1.4);
+  }
+
+  .modal.show .modal-card { transform: scale(1); }
+
+  .modal-card.shake { animation: modalShake .45s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes modalShake {
+    0%, 100% { transform: scale(1) rotate(0); }
+    20%      { transform: scale(1.04) rotate(-1.6deg); }
+    40%      { transform: scale(1.02) rotate(1.6deg); }
+    60%      { transform: scale(1.03) rotate(-1deg); }
+    80%      { transform: scale(1.01) rotate(.5deg); }
+  }
+
+  .modal-emoji { font-size: 2.4rem; margin-bottom: 8px; }
+  .modal-title { font-size: 1.6rem; font-weight: 800; color: var(--green); margin-bottom: 14px; }
+  .modal-text { font-size: .95rem; line-height: 1.75; color: #c8f0d8; margin-bottom: 24px; }
+  .modal-text b { color: #fff; }
+  .gift-text { text-align: left; line-height: 1.8; }
+
+  .theme-cute .modal-card {
+    border: 1px solid rgba(0,255,136,.7);
+    box-shadow: 0 0 80px rgba(0,255,136,.35), inset 0 0 24px rgba(0,255,136,.06);
+  }
+  .theme-cute .modal-title { color: #00ff88; }
+  .theme-cute .btn { background: linear-gradient(135deg, #00ff88, #00ffcc); }
+
+  .theme-tease .modal-card {
+    border: 1px solid rgba(255, 200, 0, 0.75);
+    box-shadow: 0 0 80px rgba(255, 190, 0, 0.35), inset 0 0 24px rgba(255, 190, 0, 0.06);
+    background: #141000;
+  }
+  .theme-tease .modal-title { color: #ffcc00; }
+  .theme-tease .modal-text { color: #ffeaa0; }
+  .theme-tease .modal-text b { color: #fff; }
+  .theme-tease .btn {
+    background: linear-gradient(135deg, #ffcc00, #ff9500);
+    color: #1a0f00;
+    box-shadow: 0 0 22px rgba(255,190,0,.5), inset 0 1px rgba(255,255,255,.45);
+  }
+  .theme-tease .btn-ghost {
+    background: transparent;
+    color: #ffcc00;
+    border: 1px solid rgba(255, 200, 0, .55);
+    box-shadow: none;
+  }
+
+  .theme-secret .modal-card {
+    border: 2px dashed rgba(0, 255, 204, 0.85);
+    box-shadow: 0 0 90px rgba(0, 255, 204, 0.45), inset 0 0 30px rgba(0, 255, 204, 0.08);
+    background: #001410;
+    font-family: 'Courier New', ui-monospace, monospace;
+  }
+  .theme-secret .modal-title {
+    color: #00ffcc;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 1.35rem;
+  }
+  .theme-secret .modal-text { color: #a8fff0; }
+  .theme-secret .modal-text b { color: #00ffcc; }
+  .theme-secret .btn {
+    background: #00ffcc;
+    color: #001410;
+    border-radius: 6px;
+    font-family: 'Courier New', ui-monospace, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 0 26px rgba(0,255,204,.55);
+  }
+
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 80px 22px;
+  }
+
+  .eyebrow { letter-spacing: .35em; text-transform: uppercase; font-size: .75rem; color: var(--muted); margin-bottom: 24px; }
+
+  h1 {
+    font-size: clamp(2.5rem, 9vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.03em;
+    background: linear-gradient(90deg, #ffffff, var(--green), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  #typing { display: inline-block; min-height: 1.1em; }
+  #typing::after { content: "|"; color: var(--green); animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero p { max-width: 520px; margin: 26px auto 36px; color: #9fd9b8; line-height: 1.7; font-size: 1rem; }
+
+  .section { padding: 100px 0; }
+  .section h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; text-align: center; margin-bottom: 12px; }
+  .section h2 span { color: var(--green); }
+  .section .sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 50px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .card { background: #041a0d; border: 1px solid rgba(0,255,136,.22); border-radius: 20px; padding: 28px 24px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  @media (hover: hover) { .card:hover { transform: translateY(-6px); border-color: var(--green); box-shadow: 0 0 30px rgba(0,255,136,.3); } }
+  .card .num { font-size: .7rem; color: var(--green); letter-spacing: .3em; margin-bottom: 14px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 10px; color: #fff; }
+  .card p { font-size: .85rem; color: #9fd9b8; line-height: 1.65; }
+
+  /* ===== КЛИКАБЕЛЬНАЯ КАРТОЧКА В СЕКРЕТНОЙ ТЕМЕ ===== */
+  body.page-theme-secret #card1 {
+    cursor: pointer;
+    border-style: dashed;
+    animation: secretCardPulse 2.6s ease-in-out infinite;
+  }
+  body.page-theme-secret #card1:active {
+    transform: scale(.98);
+  }
+  body.page-theme-secret #card1 .num::after {
+    content: '';
+    color: var(--green);
+    opacity: .6;
+    font-size: .62rem;
+    letter-spacing: .08em;
+    animation: hintBlink 1.8s ease-in-out infinite;
+  }
+  @keyframes secretCardPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(0,255,204,.2); }
+    50%      { box-shadow: 0 0 26px rgba(0,255,204,.5); }
+  }
+  @keyframes hintBlink {
+    0%, 100% { opacity: .35; }
+    50%      { opacity: .85; }
+  }
+
+  .letter { max-width: 640px; margin: 0 auto; padding: 44px 36px; border: 1px solid rgba(0,255,136,.25); border-radius: 20px; background: #041a0d; line-height: 1.8; color: #c8f0d8; font-size: 1rem; }
+  .letter p + p { margin-top: 16px; }
+  .letter .sign { margin-top: 24px; color: var(--green); font-weight: 700; text-align: right; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 4000; }
+
+  #matrixLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3500;
+    overflow: hidden;
+  }
+
+  .matrix-char {
+    position: absolute;
+    color: rgba(0, 255, 204, 0.75);
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(0, 255, 204, .85), 0 0 24px rgba(0, 255, 204, .45);
+    pointer-events: none;
+    user-select: none;
+    animation-name: matrixFade;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes matrixFade {
+    0%   { opacity: 0; transform: translateY(0) scale(.85); }
+    18%  { opacity: .95; transform: translateY(0) scale(1); }
+    75%  { opacity: .7; transform: translateY(-10px) scale(1); }
+    100% { opacity: 0; transform: translateY(-20px) scale(.85); }
+  }
+
+  #secretBg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    font-family: 'Courier New', ui-monospace, monospace;
+  }
+
+  .secret-word {
+    position: absolute;
+    color: rgba(0, 255, 204, 0.22);
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    animation-name: matrixFade;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+  }
+
+  footer { text-align: center; padding: 40px 20px 10px; font-size: .75rem; color: var(--muted); letter-spacing: .15em; position: relative; z-index: 1; }
+
+  .gift-spacer { height: 110vh; display: flex; justify-content: center; align-items: stretch; position: relative; z-index: 1; pointer-events: none; }
+  .gift-spacer .line { width: 2px; height: 100%; background: linear-gradient(to bottom, rgba(0,255,136,.45), rgba(0,255,136,.05)); position: relative; }
+  .gift-spacer .line::after { content: "↓"; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); color: var(--green); font-size: 1.4rem; opacity: .7; animation: bounceDown 1.5s ease-in-out infinite; }
+  @keyframes bounceDown { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 10px); } }
+
+  .bottom-gift { text-align: center; padding: 0 20px 90px; position: relative; z-index: 1; }
+
+  .bottom-gift.style-tease .btn {
+    background: linear-gradient(135deg, #ffcc00, #ff9500);
+    color: #1a0f00;
+    box-shadow: 0 0 24px rgba(255,190,0,.55);
+  }
+  .bottom-gift.style-secret .btn {
+    background: #001410;
+    color: #00ffcc;
+    border: 2px dashed #00ffcc;
+    border-radius: 6px;
+    font-family: 'Courier New', ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    box-shadow: 0 0 26px rgba(0,255,204,.4);
+  }
+
+  body.page-theme-secret h1 { text-shadow: 0 0 40px rgba(0,255,204,.35); }
+  body.page-theme-secret .card,
+  body.page-theme-secret .letter { border-style: dashed; }
+
+  @media (max-width: 600px) {
+    .section { padding: 70px 0; }
+    .letter { padding: 30px 22px; font-size: .92rem; }
+    .modal-card { padding: 26px 20px 24px; }
+    .modal-title { font-size: 1.35rem; }
+    .btn { padding: 14px 26px; font-size: .95rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    body { animation: none; }
+    .matrix-char { display: none; }
+    .secret-word { display: none; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<canvas id="confetti"></canvas>
+<div id="matrixLayer" aria-hidden="true"></div>
+<div id="secretBg" aria-hidden="true"></div>
+
+<div class="menu-screen" id="menu">
+  <div class="menu-inner">
+    <p class="menu-eyebrow">для тебя есть кое-что</p>
+    <h2 class="menu-title">выбирай</h2>
+    <div class="menu-btns">
+      <button type="button" class="btn" id="goBtn">Начать →</button>
+      <button type="button" class="btn btn-ghost" id="kuBtn">Пасхалка</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal theme-tease" id="guiltModal" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji" id="guiltEmoji">🙄🔍</p>
+    <p class="modal-title" id="guiltTitle">серьёзно?</p>
+    <p class="modal-text" id="guiltText">
+      Тоесть тебе реально не интересно, что в пасхалках? Ладно...<br>
+      Там внизу штото есть, не ломай логику >:]
+    </p>
+    <div class="menu-btns">
+      <button type="button" class="btn" id="guiltToEaster">ладно, давай пасхалку</button>
+      <button type="button" class="btn btn-ghost" id="guiltToMain">всё равно на сайт</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">👀</p>
+    <p class="modal-title">ку-ку</p>
+    <p class="modal-text">
+      проверила кнопку — уважаю.<br>
+      ладно, серьёзно: <b>с днём рождения!</b><br>
+      а теперь погнали, там интересно
+    </p>
+    <button type="button" class="btn" id="closeModal">ладно, погнали</button>
+  </div>
+</div>
+
+<div class="modal" id="choiceModal" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">🎁</p>
+    <p class="modal-title">выбери тип поздравления</p>
+    <p class="modal-text">какой формат хочим?</p>
+    <div class="menu-btns">
+      <button type="button" class="btn" data-type="cute">милый</button>
+      <button type="button" class="btn btn-ghost" data-type="tease">с подколами</button>
+      <button type="button" class="btn btn-secret" data-type="secret">секретный</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal theme-cute" id="cuteGiftModal" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">🌿💚</p>
+    <p class="modal-title">милый вариант</p>
+    <p class="modal-text gift-text">
+      Главное не забыть тут написать текстом, если забыл — представь, что тут было написано что-то милое. Поверь на слово.<br><br>
+      С днём рождения, Сонечка) ♥
+    </p>
+    <button type="button" class="btn" data-enter-site>погнали ♥ →</button>
+  </div>
+</div>
+
+<div class="modal theme-tease" id="teaseGiftModal" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">😏🔥</p>
+    <p class="modal-title">с подколами</p>
+    <p class="modal-text gift-text">
+      Ладно, чекунец, с днюхой.<br>
+      15 лет — уже взрослая, но всё ещё маленькая)<br><br>
+      Дальше там сайт, иди смотри, только не сломай.
+    </p>
+    <button type="button" class="btn" data-enter-site>ладно, погнали 😏 →</button>
+  </div>
+</div>
+
+<div class="modal theme-secret" id="secretGiftModal" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">👁️‍🗨️</p>
+    <p class="modal-title">секретный</p>
+    <p class="modal-text gift-text">
+      Ты нашла его.<br>
+      Окей, вот правда: мне очень повезло, что ты есть.<br><br>
+      С днём рождения, Соня.<br>
+      Всё, больше не скажу — не заслужила ещё ;)
+    </p>
+    <button type="button" class="btn" data-enter-site>[ погнали → ]</button>
+  </div>
+</div>
+
+<div class="modal theme-cute" id="cuteEnding" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">💚</p>
+    <p class="modal-title">подарок ждёт</p>
+    <p class="modal-text">
+      <b>Дверь открой (не шутка)</b><br><br>
+      А когда откроешь — там тебя ждёт кое-что тёплое и очень личное.<br>
+      Обещаю, не разочаруешься ♥
+    </p>
+    <button type="button" class="btn" data-close-modal="cuteEnding">уже бегу ♥</button>
+  </div>
+</div>
+
+<div class="modal theme-tease" id="teaseEnding" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">😏</p>
+    <p class="modal-title">ну чё, чекунец</p>
+    <p class="modal-text">
+      <b>Дверь открой (не шутка)</b><br><br>
+      Вставай и иди открывай.<br>
+      Быстрее... БЫСТРЕЕ &gt;:]
+    </p>
+    <button type="button" class="btn" data-close-modal="teaseEnding">всё, встала 😒</button>
+  </div>
+</div>
+
+<div class="modal theme-secret" id="secretEnding" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">👁️‍🗨️🔐</p>
+    <p class="modal-title">секретка</p>
+    <p class="modal-text">
+      <b>ОПЕН ЗЕ ДОРС</b><br><br>
+      Только тихо. Секрет, о котором никто не знает.<br>
+      Дверь. Сейчас. Я жду.
+    </p>
+    <button type="button" class="btn" data-close-modal="secretEnding">поняла, молчу 🤫</button>
+  </div>
+</div>
+
+<div class="modal theme-tease" id="bypassEnding" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">😴</p>
+    <p class="modal-title">ладно...</p>
+    <p class="modal-text">
+      <b>Дверь открой (не шутка)</b><br><br>
+      Хоть пасхалки и проигнорировала, подарок всё равно заслужила.<br>
+      Иди открывай, рапик)
+    </p>
+    <button type="button" class="btn" data-close-modal="bypassEnding">ладно, заинтересовалась 🔎</button>
+  </div>
+</div>
+
+<!-- ===== СЕКРЕТНАЯ ЗАДАЧА (клик по первой карточке в secret-теме) ===== -->
+<div class="modal theme-secret" id="secretTaskModal" aria-hidden="true">
+  <div class="modal-card">
+    <p class="modal-emoji">乁(ツ)ㄏ</p>
+    <p class="modal-title">секретная задача</p>
+    <p class="modal-text">
+      <b>Хе) заинтересовалась, проще говоря твоя задача подрости &gt;:]</b>
+    </p>
+    <button type="button" class="btn" data-close-modal="secretTaskModal">ладно, расту 🫪</button>
+  </div>
+</div>
+
+<main id="main">
+  <header class="hero">
+    <div>
+      <div class="eyebrow" id="heroEyebrow">15 лет · сегодня</div>
+      <h1>С Днём Рождения<br><span id="typing"></span></h1>
+      <p id="heroSub">Пусть этот год будет громким, зелёным и полностью твоим.</p>
+      <button type="button" class="btn" id="boom">Тыкни</button>
+    </div>
+  </header>
+
+  <section class="section wrap">
+    <h2 class="reveal" id="tasksTitle">Твои <span>задачи</span> на год</h2>
+    <div class="cards" style="margin-top:50px">
+      <div class="card reveal" id="card1">
+        <div class="num">01</div>
+        <h3 id="card1Title">быть иногда милее</h3>
+        <p id="card1Text">Но всегда оставайся такой какая ты есть)</p>
+      </div>
+      <div class="card reveal" id="card2">
+        <div class="num">02</div>
+        <h3 id="card2Title">не быть кислой</h3>
+        <p id="card2Text">Но для этого нужно выспаться)</p>
+      </div>
+      <div class="card reveal" id="card3">
+        <div class="num">03</div>
+        <h3 id="card3Title">слушаться Олега</h3>
+        <p id="card3Text">Плохого не посоветует(наверное).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2 class="reveal">Письмо</h2>
+    <p class="sub reveal" id="letterSub">От того, кто рядом</p>
+    <div class="letter reveal" id="letterBox">
+      <p>С днём рождения, <strong id="name">Соня</strong>!</p>
+      <p>
+        Тебе 15 — всё только начинает быть по-настоящему твоим.
+        Надеюсь в этом году будешь такая же классная,
+        желаю меньше людей которых тебя напрягают ( кроме меня &gt;:] ).
+      </p>
+      <p>Хоть ты меня и старше, но для меня ты всегда будешь маленькой)</p>
+      <p class="sign">♥</p>
+    </div>
+  </section>
+
+  <footer id="footerText">Крч, с днюхой, если ждешь - пролестни вниз &gt;:]</footer>
+
+  <div class="gift-spacer" aria-hidden="true">
+    <div class="line"></div>
+  </div>
+
+  <div class="bottom-gift reveal" id="bottomGift">
+    <button type="button" class="btn" id="giftBottomBtn">
+      Это все классно, но шо теперь?
+    </button>
+  </div>
+</main>
+
+<script>
+  const NAME = 'Соня';
+
+  function handleButtonVibration(e) {
+    const btn = e.target.closest('.btn');
+    if (!btn) return;
+    if (navigator.vibrate) {
+      navigator.vibrate(btn.id === 'boom' ? [15, 25, 15] : 12);
+    }
+  }
+
+  if (window.PointerEvent) {
+    document.addEventListener('pointerdown', handleButtonVibration, { passive: true });
+  } else {
+    document.addEventListener('touchstart', handleButtonVibration, { passive: true });
+    document.addEventListener('mousedown', handleButtonVibration, { passive: true });
+  }
+
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  const isMobile = innerWidth < 768 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  const DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.25 : 2);
+  const PIECE_MULT = isMobile ? 0.45 : 1;
+
+  let W, H;
+  function resize() {
+    W = innerWidth;
+    H = innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 180); });
+
+  const COLORS = ['#00ff88', '#00ffcc', '#ffffff', '#39ff14', '#a0ffcc'];
+  let pieces = [];
+  let rafId = null;
+
+  function burst(x, y, n = 100) {
+    n = Math.round(n * PIECE_MULT);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = Math.random() * 10 + 3;
+      pieces.push({
+        x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4,
+        size: Math.random() * 7 + 3, color: COLORS[(Math.random() * COLORS.length) | 0],
+        rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+        life: 120 + Math.random() * 60
+      });
+    }
+    if (rafId === null) rafId = requestAnimationFrame(loop);
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = pieces.length - 1; i >= 0; i--) {
+      const p = pieces[i];
+      p.vy += 0.16; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life--;
+      if (p.life <= 0 || p.y > H + 50) { pieces.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * .66);
+      ctx.restore();
+    }
+    if (pieces.length > 0) rafId = requestAnimationFrame(loop);
+    else { rafId = null; ctx.clearRect(0, 0, W, H); }
+  }
+
+  /* ===== МАТРИЦА: 0 И 1 ===== */
+  let matrixTimer = null;
+
+  function spawnMatrixChar() {
+    const layer = document.getElementById('matrixLayer');
+    if (!layer) return;
+
+    const el = document.createElement('span');
+    el.className = 'matrix-char';
+    el.textContent = Math.random() < 0.5 ? '1' : '0';
+
+    const pad = 24;
+    const x = pad + Math.random() * Math.max(0, innerWidth - pad * 2);
+    const y = pad + Math.random() * Math.max(0, innerHeight - pad * 2);
+
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.fontSize = (Math.random() * 10 + 12) + 'px';
+    el.style.animationDuration = (Math.random() * 1.2 + 2.4) + 's';
+
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 4200);
+  }
+
+  function startMatrix() {
+    stopMatrix();
+    spawnMatrixChar();
+    matrixTimer = setInterval(() => {
+      if (Math.random() < 0.4) return;
+      spawnMatrixChar();
+    }, 2500);
+  }
+
+  function stopMatrix() {
+    if (matrixTimer) {
+      clearInterval(matrixTimer);
+      matrixTimer = null;
+    }
+    const layer = document.getElementById('matrixLayer');
+    if (layer) layer.innerHTML = '';
+  }
+
+  /* ===== ФОНОВЫЕ СЛОВА ===== */
+  let secretBgTimer = null;
+
+  const SECRET_WORDS = [
+    'print("я клут")',
+    'ToxicKille999',
+    'CosierBull17938',
+    'PackedCafe6856',
+    'Пчёлок уважаешь!?',
+    'Гасек >:]',
+    '67'
+  ];
+
+  function spawnSecretWord() {
+    const layer = document.getElementById('secretBg');
+    if (!layer) return;
+
+    const el = document.createElement('span');
+    el.className = 'secret-word';
+    el.textContent = SECRET_WORDS[Math.floor(Math.random() * SECRET_WORDS.length)];
+
+    const pad = 40;
+    const x = pad + Math.random() * Math.max(0, innerWidth - pad * 2);
+    const y = pad + Math.random() * Math.max(0, innerHeight - pad * 2);
+
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.fontSize = (Math.random() * 8 + 14) + 'px';
+    el.style.animationDuration = (Math.random() * 1.5 + 3) + 's';
+
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+
+  function startSecretBg() {
+    stopSecretBg();
+    spawnSecretWord();
+    secretBgTimer = setInterval(() => {
+      if (Math.random() < 0.5) return;
+      spawnSecretWord();
+    }, 2800);
+  }
+
+  function stopSecretBg() {
+    if (secretBgTimer) {
+      clearInterval(secretBgTimer);
+      secretBgTimer = null;
+    }
+    const layer = document.getElementById('secretBg');
+    if (layer) layer.innerHTML = '';
+  }
+
+  /* ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ ===== */
+  function startTyping() {
+    const target = document.getElementById('typing');
+    const text = NAME + '!';
+    target.textContent = '';
+    let i = 0;
+    (function step() {
+      if (i < text.length) { target.textContent += text[i++]; setTimeout(step, 110); }
+    })();
+  }
+
+  function startReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+
+  const pageThemes = {
+    cute: {
+      eyebrow: '15 лет · сегодня',
+      sub: 'Пусть этот год будет громким, зелёным и полностью твоим.',
+      boom: 'Тыкни',
+      footer: 'Крч, с днюхой, если ждешь - пролестни вниз &gt;:]',
+      tasksTitle: 'Твои <span>задачи</span> на год',
+      cards: [
+        ['быть иногда милее', 'Но всегда оставайся такой какая ты есть)'],
+        ['не быть кислой', 'Но для этого нужно выспаться)'],
+        ['слушаться Олега', 'Плохого не посоветует(наверное).']
+      ],
+      letterSub: 'От того, кто рядом',
+      letter: [
+        `С днём рождения, <strong>${NAME}</strong>!`,
+        'Тебе 15 — всё только начинает быть по-настоящему твоим. Надеюсь в этом году будешь такая же классная, желаю меньше людей которых тебя напрягают ( кроме меня &gt;:] ).',
+        'Хоть ты меня и старше, но для меня ты всегда будешь маленькой)'
+      ],
+      sign: '♥'
+    },
+
+    tease: {
+      eyebrow: '15 лет · ну нихрена себе',
+      sub: 'Пусть этот год будет терпимым к твоим загонам, а люди — чуть менее бесячими (кроме меня, я бешу намеренно).',
+      boom: 'Тыкай, не сломай',
+      footer: 'Всё, хватит читать, слабо листуть? &gt;:]',
+      tasksTitle: 'Твои <span>задачи</span> (попробуй не забить)',
+      cards: [
+        ['не быть кислой', 'Хотя бы по утрам. Хотя бы иногда.'],
+        ['слушаться Олега', 'Плохого не посоветует. Наверное. Скорее всего.'],
+        ['быть иногда милее', 'Но не перебарщивай, а то страшно.']
+      ],
+      letterSub: 'От того, кто тебя терпит',
+      letter: [
+        `С днём рождения, <strong>${NAME}</strong>!`,
+        'Тебе 15. Уже взрослая, но всё ещё маленькая. Не думай, что я не заметил.',
+        'Желаю меньше бесячих людей рядом (кроме меня — я бешу намеренно). И чтобы высыпалась, а то ворчишь.'
+      ],
+      sign: '😏'
+    },
+
+    secret: {
+      eyebrow: '15 лет · доступ разрешён',
+      sub: 'Секретный протокол запущен. Год полностью твой. Никаких свидетелей.',
+      boom: '[ ЗАПУСТИТЬ ]',
+      footer: '// передача завершена. скоро буду.',
+      tasksTitle: 'Твои <span>задачи</span> [засекречено]',
+      cards: [
+        ['[ 乁(ツ)ㄏ  ]', ''],
+        ['[ ДРЕСС-КОД ]', 'Не киснуть по утрам'],
+        ['[ СТРОГИЙ ПРОТОКОЛ ]', 'Слушаться Олега. Это не обсуждаемо, но иногда можно торгаваться']
+      ],
+      letterSub: '// источник: неизвестно',
+      letter: [
+        `Секретные источники говорят о твоем др, <strong>${NAME}</strong>!`,
+        'Чтож, с днюхой маленький)',
+        'Расти большой(наврядли), не будь лапшой'
+      ],
+      sign: '[ конец передачи ]'
+    },
+
+    bypass: {
+      eyebrow: '15 лет · ну ладно, без пасхалок',
+      sub: 'Ты пропустила всё самое интересное. Окей, я не обиделся, но запомнил. Год будет твой, только с лёгким осуждением >:]',
+      boom: 'Тыкни уже 😏',
+      footer: 'Ты всё ещё могла вернуться и нажать «Пасхалка»... но поздно. С днюхой >:]',
+      tasksTitle: 'Твои <span>задачи</span> (с лёгким осуждением)',
+      cards: [
+        ['быть любопытнее', 'В следующий раз проверяй все кнопки. Там было интересно.'],
+        ['не быть кислой', 'Но для этого нужно выспаться. И перестать игнорировать пасхалки.'],
+        ['слушаться Олега', 'Плохого не посоветует. В отличие от некоторых, кто не нажимает кнопки.']
+      ],
+      letterSub: 'Тому, кто незаинтересовался запретной кнопкой',
+      letter: [
+        `С днём рождения, <strong>${NAME}</strong>!`,
+        'Тебе 15. Всё только начинается. Жаль, что ты не увидела, что было в пасхалках. Там было личное.',
+        'Но подарок всё равно заслужила. Хоть и с лёгким осуждением.'
+      ],
+      sign: '😤'
+    }
+  };
+
+  function applyPageContent(type) {
+    const t = pageThemes[type] || pageThemes.cute;
+
+    document.getElementById('tasksTitle').innerHTML = t.tasksTitle;
+
+    t.cards.forEach((card, i) => {
+      const n = i + 1;
+      document.getElementById('card' + n + 'Title').textContent = card[0];
+      document.getElementById('card' + n + 'Text').textContent  = card[1];
+    });
+
+    document.getElementById('letterSub').textContent = t.letterSub;
+
+    const letterHTML = t.letter.map(p => `<p>${p}</p>`).join('') +
+      `<p class="sign">${t.sign}</p>`;
+    document.getElementById('letterBox').innerHTML = letterHTML;
+  }
+
+  function applyPageTheme(type) {
+    const t = pageThemes[type] || pageThemes.cute;
+
+    document.body.classList.remove('page-theme-tease', 'page-theme-secret');
+    if (type === 'tease' || type === 'bypass') document.body.classList.add('page-theme-tease');
+    if (type === 'secret') document.body.classList.add('page-theme-secret');
+
+    document.getElementById('heroEyebrow').textContent = t.eyebrow;
+    document.getElementById('heroSub').textContent     = t.sub;
+    document.getElementById('boom').textContent        = t.boom;
+    document.getElementById('footerText').innerHTML    = t.footer;
+
+    if (type === 'tease' || type === 'bypass') {
+      COLORS.length = 0;
+      COLORS.push('#ffcc00', '#ff9500', '#ffffff', '#ffdd55');
+    } else if (type === 'secret') {
+      COLORS.length = 0;
+      COLORS.push('#00ffcc', '#00ffff', '#ffffff', '#88fff0');
+    } else {
+      COLORS.length = 0;
+      COLORS.push('#00ff88', '#00ffcc', '#ffffff', '#39ff14', '#a0ffcc');
+    }
+
+    applyPageContent(type);
+  }
+
+  function startMain() {
+    applyPageTheme(selectedType);
+
+    if (selectedType === 'secret') {
+      startMatrix();
+      startSecretBg();
+    } else {
+      stopMatrix();
+      stopSecretBg();
+    }
+
+    document.body.classList.remove('locked');
+    document.getElementById('menu').classList.add('hidden');
+    setTimeout(() => { startTyping(); startReveal(); burst(W / 2, H * 0.3, 150); }, 250);
+  }
+
+  const modal       = document.getElementById('modal');
+  const choiceModal = document.getElementById('choiceModal');
+  const guiltModal  = document.getElementById('guiltModal');
+
+  function showModal(m) { m.classList.add('show'); m.setAttribute('aria-hidden', 'false'); }
+  function hideModal(m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
+
+  let selectedType = 'cute';
+  const NTFY_TOPIC = 'SyperPC_SSOS_SonyaOlegyss';
+
+  function notifyMe(text) {
+    if (NTFY_TOPIC === 'замени_на_свой_секретный_топик') return;
+    fetch('https://ntfy.sh/' + NTFY_TOPIC, { method: 'POST', body: text, mode: 'no-cors' }).catch(() => {});
+  }
+
+  function applyBottomStyle(type) {
+    const bottomGift = document.getElementById('bottomGift');
+    bottomGift.classList.remove('style-tease', 'style-secret');
+    if (type === 'tease' || type === 'bypass') bottomGift.classList.add('style-tease');
+    if (type === 'secret') bottomGift.classList.add('style-secret');
+  }
+
+  const guiltChain = [
+    { emoji: '😮‍💨', title: 'упрямая значит', text: 'Ты даже не заглянула. А там же самое интересное.<br>Что, даже одним глазком?' },
+    { emoji: '🥲', title: 'любопытство — это база', text: 'Соня. Ты понимаешь, что там может быть что-то <b>личное</b>?<br>А ты даже не проверила.' },
+    { emoji: '💀', title: 'ну ладно', text: 'Окей, сдаюсь. Иди на сайт. Но потом не говори,<br>что я не предупреждал &gt;:]' }
+  ];
+
+  let guiltStage = 0;
+
+  function showGuilt() {
+    guiltStage = 0;
+    renderGuilt(false);
+    showModal(guiltModal);
+  }
+
+  function renderGuilt(shake) {
+    const elEmoji = document.getElementById('guiltEmoji');
+    const elTitle = document.getElementById('guiltTitle');
+    const elText  = document.getElementById('guiltText');
+    const nextBtn = document.getElementById('guiltToMain');
+    const easterBtn = document.getElementById('guiltToEaster');
+
+    if (guiltStage === 0) {
+      elEmoji.textContent = '🙄🔍';
+      elTitle.textContent = 'серьёзно?';
+      elText.innerHTML = 'Тоесть тебе реально не интересно, что в пасхалках? Ладно...<br>';
+      nextBtn.textContent = 'всё равно на сайт';
+      easterBtn.textContent = 'ладно, давай пасхалку';
+    } else {
+      const s = guiltChain[guiltStage - 1];
+      elEmoji.textContent = s.emoji;
+      elTitle.textContent = s.title;
+      elText.innerHTML = s.text;
+      nextBtn.textContent = guiltStage === guiltChain.length ? 'ладно, на сайт 😔' : 'всё равно на сайт';
+      easterBtn.textContent = 'окей, давай пасхалку';
+    }
+
+    if (shake) {
+      const card = guiltModal.querySelector('.modal-card');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+  }
+
+  function guiltNext() {
+    if (guiltStage < guiltChain.length) {
+      guiltStage++;
+      renderGuilt(true);
+      if (navigator.vibrate) navigator.vibrate([20, 30, 20]);
+    } else {
+      hideModal(guiltModal);
+      selectedType = 'bypass';
+      applyBottomStyle('bypass');
+      applyPageTheme('bypass');
+      stopMatrix();
+      stopSecretBg();
+      setTimeout(startMain, 250);
+    }
+  }
+
+  document.getElementById('goBtn').addEventListener('click', showGuilt);
+
+  document.getElementById('guiltToEaster').addEventListener('click', () => {
+    hideModal(guiltModal);
+    setTimeout(() => showModal(modal), 250);
+  });
+
+  document.getElementById('guiltToMain').addEventListener('click', guiltNext);
+
+  document.getElementById('kuBtn').addEventListener('click', () => showModal(modal));
+
+  document.getElementById('closeModal').addEventListener('click', () => {
+    hideModal(modal);
+    setTimeout(() => showModal(choiceModal), 250);
+  });
+
+  document.querySelectorAll('[data-type]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const type = btn.dataset.type;
+      selectedType = type;
+      applyBottomStyle(type);
+      applyPageTheme(type);
+
+      hideModal(choiceModal);
+
+      const map = { cute: 'cuteGiftModal', tease: 'teaseGiftModal', secret: 'secretGiftModal' };
+      const id = map[type] || 'cuteGiftModal';
+      setTimeout(() => showModal(document.getElementById(id)), 250);
+    });
+  });
+
+  document.querySelectorAll('[data-enter-site]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.modal').classList.remove('show');
+      btn.closest('.modal').setAttribute('aria-hidden', 'true');
+      setTimeout(startMain, 300);
+    });
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.closeModal;
+      hideModal(document.getElementById(id));
+    });
+  });
+
+  document.getElementById('boom').addEventListener('click', (e) => {
+    burst(e.clientX || W / 2, e.clientY || H / 2, 200);
+  });
+
+  document.getElementById('giftBottomBtn').addEventListener('click', () => {
+    const map = { cute: 'cuteEnding', tease: 'teaseEnding', secret: 'secretEnding', bypass: 'bypassEnding' };
+    const id = map[selectedType] || 'cuteEnding';
+    showModal(document.getElementById(id));
+    notifyMe('Соня докрутила до конца и нажала «подарок гони»! Тип: ' + selectedType);
+  });
+
+  /* ===== КЛИК ПО СЕКРЕТНОЙ КАРТОЧКЕ ===== */
+  document.getElementById('card1').addEventListener('click', () => {
+    if (selectedType === 'secret') {
+      showModal(document.getElementById('secretTaskModal'));
+    }
+  });
+</script>
+</body>
+</html>
